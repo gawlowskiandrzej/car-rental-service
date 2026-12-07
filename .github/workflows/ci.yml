@@ -1,0 +1,62 @@
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+env:
+    JAVA_VERSION: "21"
+
+
+jobs:
+#    infra:
+#        name: Infra
+#        runs-on: ubuntu-latest
+#        timeout-minutes: 10
+#
+#        steps:
+#            - uses: actions/checkout@v4
+#
+#            - name: Check important files
+#              run: |
+#                  test -f .env.example
+#                  #test -f docker-compose.yml
+#
+#            - name: Prepare .env
+#              run: cp .env.example .env
+#
+#            - name: Validate Docker Compose
+#              run: docker compose -f docker-compose.yml config -q
+
+    build-java:
+        name: Java / ${{ matrix.service }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 25
+
+        strategy:
+            fail-fast: false
+            matrix:
+                service:
+                    #- gateway
+                    #- rental-service
+                    #- insurance-service
+                    - soap-service
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Check pom.xml
+              working-directory: ${{ matrix.service }}
+              run: test -f pom.xml
+
+            - name: Setup Java
+              uses: actions/setup-java@v4
+              with:
+                  distribution: temurin
+                  java-version: ${{ env.JAVA_VERSION }}
+                  cache: maven
+                  cache-dependency-path: "**/pom.xml"
+
+            - name: Maven verify
+              working-directory: ${{ matrix.service }}
+              run: mvn -B -ntp clean verify
