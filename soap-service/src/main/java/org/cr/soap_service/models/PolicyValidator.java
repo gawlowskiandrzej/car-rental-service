@@ -5,6 +5,8 @@ import org.cr.soap_service.types.FaultCode;
 import org.cr.soap_service.types.FaultInfo;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
+
 @Component
 public class PolicyValidator extends Validator<CalculatePremiumRequest> {
 
