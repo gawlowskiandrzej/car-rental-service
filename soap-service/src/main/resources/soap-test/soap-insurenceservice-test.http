@@ -1,0 +1,31 @@
+
+### Test SOAP - calculatePremium
+POST http://localhost:8081/soap-api/service/insurance
+Content-Type: text/xml; charset=UTF-8
+Accept: text/xml
+SOAPAction: ""
+
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope
+        xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:ser="http://service.soap_service.cr.org/">
+
+    <soapenv:Header/>
+
+    <soapenv:Body>
+        <ser:calculatePremium>
+            <arg0>
+                <carType>ECONOMY</carType>
+                <driver>
+                    <birthDate>1995-05-10</birthDate>
+                    <licenceIssueDate>2015-05-10</licenceIssueDate>
+                    <licenseExpireDate>2030-05-10</licenseExpireDate>
+                    <licenseNumber>ABC123456</licenseNumber>
+                </driver>
+                <endDate>2027-12-31</endDate>
+                <externalReference>TEST-001</externalReference>
+                <startDate>2027-01-01</startDate>
+            </arg0>
+        </ser:calculatePremium>
+    </soapenv:Body>
+</soapenv:Envelope>
