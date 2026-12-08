@@ -10,7 +10,7 @@ import javax.xml.datatype.XMLGregorianCalendar;
 public class PolicyRequest {
     String externalReference;
     Driver driver;
-    CarTypes cartType;
+    CarType cartType;
     InsurancePremium insurancePremium;
 
     XMLGregorianCalendar startDate;

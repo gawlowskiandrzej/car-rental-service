@@ -1,9 +1,11 @@
 package org.cr.soap_service.types;
 
 
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class FaultInfo extends Exception {
     protected FaultCode faultCode;
     protected String message;

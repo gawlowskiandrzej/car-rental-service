@@ -1,16 +1,15 @@
 package org.cr.soap_service.service;
 
 import jakarta.jws.WebService;
+import lombok.extern.slf4j.Slf4j;
 import org.cr.soap_service.types.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @WebService
 @Service
 public class InsuranceService {
 
-    private static final Logger log = LoggerFactory.getLogger(InsuranceService.class);
     private final PolicyService policyService;
 
     public InsuranceService(PolicyService policyService) {
