@@ -1,14 +1,15 @@
 package org.cr.soap_service.types;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
 import javax.xml.datatype.XMLGregorianCalendar;
-import java.time.LocalDateTime;
 
 @Setter
 @Getter
-public class PolicyInfo {
+@AllArgsConstructor
+public class PolicyResponse {
     String policyNumber;
     PolicyStatus policyStatus;
     InsurancePremium insurancePremium;
