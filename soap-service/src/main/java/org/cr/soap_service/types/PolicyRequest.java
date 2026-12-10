@@ -2,18 +2,26 @@ package org.cr.soap_service.types;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.cr.soap_service.models.Helper;
 
 import javax.xml.datatype.XMLGregorianCalendar;
+import java.math.BigDecimal;
 
-@Getter
 @Setter
+@Getter
 public class PolicyRequest {
-    String externalReference;
-    Driver driver;
-    CarType cartType;
-    InsurancePremium insurancePremium;
 
-    XMLGregorianCalendar startDate;
-    XMLGregorianCalendar endDate;
+    private String externalReference;
+    private Driver driver;
+    private CarType carType;
+    private XMLGregorianCalendar startDate;
+    private XMLGregorianCalendar endDate;
+
+    public BigDecimal duration(){
+        return Helper.diffTwoDates(
+                startDate.toGregorianCalendar().toZonedDateTime().toLocalDate(),
+                endDate.toGregorianCalendar().toZonedDateTime().toLocalDate()
+        );
+    }
 
 }
