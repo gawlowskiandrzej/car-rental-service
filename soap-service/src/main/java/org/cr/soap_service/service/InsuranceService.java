@@ -1,5 +1,7 @@
 package org.cr.soap_service.service;
 
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebParam;
 import jakarta.jws.WebService;
 import lombok.extern.slf4j.Slf4j;
 import org.cr.soap_service.types.CancelPolicyRequest;
@@ -10,7 +12,6 @@ import org.springframework.stereotype.Service;
 import javax.xml.datatype.DatatypeConfigurationException;
 
 @Slf4j
-@WebService
 @Service
 public class InsuranceService {
 
@@ -20,13 +21,14 @@ public class InsuranceService {
         this.policyService = policyService;
     }
 
-    public PolicyResponse issuePolicy(PolicyRequest request) throws DatatypeConfigurationException, FaultInfo {
+    @WebMethod(operationName = "issue")
+    public PolicyResponse issuePolicy(@WebParam(name = "request") PolicyRequest request) throws DatatypeConfigurationException, FaultInfo {
         log.info("issue policy ref={}", request != null ? request.getExternalReference() : null);
 
         return policyService.issue(request);
     }
-
-    public CancelPolicyResponse cancelPolicy(CancelPolicyRequest request){
+    @WebMethod(operationName = "cancel")
+    public CancelPolicyResponse cancelPolicy(@WebParam(name = "request") CancelPolicyRequest request) throws FaultInfo {
         log.info("cancel policy ref={}", request != null ? request.getExternalReference() : null);
 
         return policyService.cancel(request);

@@ -13,8 +13,8 @@ SOAPAction: ""
     <soapenv:Header/>
 
     <soapenv:Body>
-        <ser:calculatePremium>
-            <arg0>
+        <ser:issue>
+            <request>
                 <carType>ECONOMY</carType>
                 <driver>
                     <birthDate>1995-05-10</birthDate>
@@ -25,7 +25,7 @@ SOAPAction: ""
                 <endDate>2027-12-31</endDate>
                 <externalReference>TEST-001</externalReference>
                 <startDate>2027-01-01</startDate>
-            </arg0>
-        </ser:calculatePremium>
+            </request>
+        </ser:issue>
     </soapenv:Body>
 </soapenv:Envelope>

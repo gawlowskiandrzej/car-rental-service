@@ -41,7 +41,8 @@ public class PolicyService {
         return new PolicyResponse(policyNumber, PolicyStatus.ISSUED, premium, issuedAt);
     }
 
-    public CancelPolicyResponse cancel(CancelPolicyRequest request) {
+    public CancelPolicyResponse cancel(CancelPolicyRequest request) throws FaultInfo {
+        policyValidator.required(request);
         return new CancelPolicyResponse(request.getExternalReference(),getPolicyNumber() ,PolicyStatus.CANCELLED);
     }
 

@@ -2,9 +2,11 @@ package org.cr.soap_service.models;
 
 import org.cr.soap_service.types.FaultCode;
 import org.cr.soap_service.types.FaultInfo;
+import org.springframework.stereotype.Component;
 
+@Component
 public abstract class Validator<T> {
-    public void required(T request) throws FaultInfo {
+    public void required(Object request) throws FaultInfo {
         if (request == null) throw new FaultInfo(FaultCode.NULL_REQUEST, "Invalid request");
     }
 
