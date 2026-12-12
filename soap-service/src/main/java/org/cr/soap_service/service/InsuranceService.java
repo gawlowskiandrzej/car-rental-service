@@ -34,5 +34,4 @@ public class InsuranceService {
         return policyService.cancel(request);
     }
 
-
 }
