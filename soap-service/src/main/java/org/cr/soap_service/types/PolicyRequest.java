@@ -1,6 +1,8 @@
 package org.cr.soap_service.types;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.cr.soap_service.models.Helper;
 
@@ -9,6 +11,8 @@ import java.math.BigDecimal;
 
 @Setter
 @Getter
+@AllArgsConstructor
+@NoArgsConstructor
 public class PolicyRequest {
 
     private String externalReference;

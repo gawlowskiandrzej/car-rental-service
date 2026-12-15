@@ -6,8 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.xml.datatype.XMLGregorianCalendar;
-import java.time.LocalDate;
-import java.time.Period;
 
 @Getter
 @Setter
@@ -15,7 +13,7 @@ import java.time.Period;
 @NoArgsConstructor
 public class Driver {
      String licenseNumber;
-     XMLGregorianCalendar licenceIssueDate;
+     XMLGregorianCalendar licenseIssueDate;
      XMLGregorianCalendar licenseExpireDate;
      XMLGregorianCalendar birthDate;
 }

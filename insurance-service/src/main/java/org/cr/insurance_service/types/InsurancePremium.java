@@ -23,4 +23,12 @@ public class InsurancePremium {
 
     @XmlJavaTypeAdapter(CurrencyAdapter.class)
     Currency currency;
+
+    @Override
+    public String toString() {
+        return "InsurancePremium{" +
+                "premium=" + premium +
+                ", currency=" + currency +
+                '}';
+    }
 }

@@ -18,7 +18,7 @@ public class PolicyValidator extends Validator<PolicyRequest> {
         var end = request.getEndDate().toGregorianCalendar().toZonedDateTime().toLocalDate();
         var start = request.getStartDate().toGregorianCalendar().toZonedDateTime().toLocalDate();
         LocalDate licenseExpires = request.getDriver().getLicenseExpireDate().toGregorianCalendar().toZonedDateTime().toLocalDate();
-        var licenseIssued = request.getDriver().getLicenceIssueDate().toGregorianCalendar().toZonedDateTime().toLocalDate();
+        var licenseIssued = request.getDriver().getLicenseIssueDate().toGregorianCalendar().toZonedDateTime().toLocalDate();
         Integer driverAge = request.getDriver().driverAge(start);
         int licenseYears = request.getDriver().licenseYears();
 
@@ -44,7 +44,7 @@ public class PolicyValidator extends Validator<PolicyRequest> {
                 || request.getCarType() == null
                 || request.getStartDate() == null
                 || request.getEndDate() == null
-                || request.getDriver().getLicenceIssueDate() == null
+                || request.getDriver().getLicenseIssueDate() == null
                 || request.getDriver().getLicenseExpireDate() == null
                 || request.getDriver().getBirthDate() == null) {
             throw new FaultInfo(FaultCode.NULL_FIELD, "There are some null fields");

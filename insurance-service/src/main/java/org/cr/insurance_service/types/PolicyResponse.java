@@ -13,8 +13,18 @@ import javax.xml.datatype.XMLGregorianCalendar;
 @NoArgsConstructor
 public class PolicyResponse {
     String policyNumber;
+
+    @Override
+    public String toString() {
+        return "PolicyResponse{" +
+                "policyNumber='" + policyNumber + '\'' +
+                ", policyStatus=" + policyStatus +
+                ", insurancePremium=" + insurancePremium +
+                ", issuedAt=" + issuedAt +
+                '}';
+    }
+
     PolicyStatus policyStatus;
     InsurancePremium insurancePremium;
-
     XMLGregorianCalendar issuedAt;
 }

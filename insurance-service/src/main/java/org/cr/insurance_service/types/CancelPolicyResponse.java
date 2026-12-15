@@ -13,4 +13,14 @@ public class CancelPolicyResponse {
     private String externalReference;
     private String policyNumber;
     private PolicyStatus policyStatus;
+
+
+    @Override
+    public String toString() {
+        return "CancelPolicyResponse{" +
+                "externalReference='" + externalReference + '\'' +
+                ", policyNumber='" + policyNumber + '\'' +
+                ", policyStatus=" + policyStatus +
+                '}';
+    }
 }
