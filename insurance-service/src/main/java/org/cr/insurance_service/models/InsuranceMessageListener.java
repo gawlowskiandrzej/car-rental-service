@@ -22,20 +22,6 @@ public class InsuranceMessageListener {
     @RabbitListener(queues = RabbitConfig.ISSUE_QUEUE)
     public void makeInsurance(PolicyRequest request) {
         try {
-            //        final LocalDate today = LocalDate.now();
-//
-//        final PolicyRequest request = new PolicyRequest(
-//                "1232",
-//                new Driver(
-//                        "123123",
-//                        toXmlCalendar(today.minusYears(5)),
-//                        toXmlCalendar(today.plusYears(4)),
-//                        toXmlCalendar(today.minusYears(34))
-//                ),
-//                CarType.ECONOMY,
-//                toXmlCalendar(today),
-//                toXmlCalendar(today.plusYears(1).minusDays(1))
-//        );
             PolicyResponse response = insuranceSoapClient.issuePolicy(request);
             log.info("Policy issued: {}", response);
 

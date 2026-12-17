@@ -3,23 +3,24 @@ package org.cr.insurance_service.models;
 import org.apache.cxf.jaxws.JaxWsProxyFactoryBean;
 import org.cr.insurance_service.interfaces.Insurable;
 import org.cr.insurance_service.types.*;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.xml.datatype.DatatypeConfigurationException;
 
 @Component
 public class InsuranceSoapClient {
-
-    private final String SERVICE_NAME = "localhost";
-    private final String ENDPOINT = "http://%s:8081/soap-api/service/insurance".formatted(SERVICE_NAME);
     private final Insurable insuranceService;
 
 
-    public InsuranceSoapClient() {
+    public InsuranceSoapClient(
+            @Value("${soap-client.endpoint}")
+            String endpoint
+    ) {
         final JaxWsProxyFactoryBean factory = new JaxWsProxyFactoryBean();
         factory.setServiceClass(Insurable.class);
 
-        factory.setAddress(ENDPOINT);
+        factory.setAddress(endpoint);
         this.insuranceService = (Insurable) factory.create();
 
     }
