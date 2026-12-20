@@ -1,6 +1,7 @@
 package org.cr.rental_service.models.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 import org.cr.rental_service.models.RentalStatus;
 
 import java.math.BigDecimal;
@@ -8,6 +9,11 @@ import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "RENTALS")
+@AllArgsConstructor
+@RequiredArgsConstructor
+@Data
+@Builder
+@NoArgsConstructor
 public class Rental {
     @Id
     @GeneratedValue

@@ -1,8 +1,11 @@
 package org.cr.rental_service.models.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.cr.rental_service.models.CarType;
 
 import java.math.BigDecimal;
 
@@ -10,6 +13,8 @@ import java.math.BigDecimal;
 @Table(name = "Cars")
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Car {
     @Id
     @GeneratedValue
@@ -23,4 +28,6 @@ public class Car {
     private String imageUrl;
     @Column(name = "PRICE")
     private BigDecimal price;
+    @Column(name = "CAR_TYPE")
+    private CarType carType;
 }
