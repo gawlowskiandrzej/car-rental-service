@@ -6,6 +6,7 @@ public record CarResponse(
         String brand,
         String imageUrl,
         String model,
+        Boolean isCarReserved,
         BigDecimal price
 ) {
 }

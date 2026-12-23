@@ -13,7 +13,7 @@ import javax.xml.datatype.DatatypeConfigurationException;
 )
 public interface Insurable {
     @WebMethod(operationName = "issue")
-    public PolicyResponse issuePolicy(@WebParam(name = "request") PolicyRequest request) throws DatatypeConfigurationException, FaultInfo;
+    public PolicyResponse issuePolicy(@WebParam(name = "request") RentalRequest request) throws DatatypeConfigurationException, FaultInfo;
 
     @WebMethod(operationName = "cancel")
     public CancelPolicyResponse cancelPolicy(@WebParam(name = "request")CancelPolicyRequest request) throws FaultInfo;

@@ -1,11 +1,15 @@
 package org.cr.rental_service.models.dto;
 
-import java.time.LocalDateTime;
+import org.cr.rental_service.models.CarType;
+
+import javax.xml.datatype.XMLGregorianCalendar;
 
 public record RentalRequest(
-        long carId,
-        DriverRequest driverData,
-        LocalDateTime startDate,
-        LocalDateTime endDate
+         String externalReference,
+         Driver driver,
+         Long carId,
+         CarType carType,
+         XMLGregorianCalendar startDate,
+         XMLGregorianCalendar endDate
 ) {
 }

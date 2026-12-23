@@ -11,6 +11,7 @@ public class CarMapper {
                 car.getBrand(),
                 car.getImageUrl(),
                 car.getModel(),
+                car.getIsCarReserved(),
                 car.getPrice()
         );
     }

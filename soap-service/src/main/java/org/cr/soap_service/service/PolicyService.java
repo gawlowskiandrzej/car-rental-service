@@ -30,7 +30,7 @@ public class PolicyService {
         this.policyValidator = policyValidator;
     }
 
-    public PolicyResponse issue(PolicyRequest request) throws FaultInfo, DatatypeConfigurationException {
+    public PolicyResponse issue(RentalRequest request) throws FaultInfo, DatatypeConfigurationException {
         policyValidator.validatePayload(request);
 
         String policyNumber = getPolicyNumber();
@@ -50,7 +50,7 @@ public class PolicyService {
         return "POL-%d-%06d".formatted(Year.now().getValue(), sequence.incrementAndGet());
     }
 
-    private InsurancePremium quote(PolicyRequest request) throws FaultInfo {
+    private InsurancePremium quote(RentalRequest request) throws FaultInfo {
         BigDecimal premium = premiumCalculation.calculate(request);
         return new InsurancePremium(premium, Currency.getInstance(Locale.US));
     }

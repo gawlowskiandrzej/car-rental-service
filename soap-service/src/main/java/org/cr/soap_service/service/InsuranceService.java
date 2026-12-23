@@ -2,7 +2,6 @@ package org.cr.soap_service.service;
 
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
-import jakarta.jws.WebService;
 import lombok.extern.slf4j.Slf4j;
 import org.cr.soap_service.types.CancelPolicyRequest;
 import org.cr.soap_service.types.CancelPolicyResponse;
@@ -22,7 +21,7 @@ public class InsuranceService {
     }
 
     @WebMethod(operationName = "issue")
-    public PolicyResponse issuePolicy(@WebParam(name = "request") PolicyRequest request) throws DatatypeConfigurationException, FaultInfo {
+    public PolicyResponse issuePolicy(@WebParam(name = "request") RentalRequest request) throws DatatypeConfigurationException, FaultInfo {
         log.info("issue policy ref={}", request != null ? request.getExternalReference() : null);
 
         return policyService.issue(request);

@@ -1,6 +1,6 @@
 package org.cr.soap_service.models;
 
-import org.cr.soap_service.types.PolicyRequest;
+import org.cr.soap_service.types.RentalRequest;
 import org.cr.soap_service.types.FaultCode;
 import org.cr.soap_service.types.FaultInfo;
 import org.springframework.stereotype.Component;
@@ -8,13 +8,13 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 
 @Component
-public class PolicyValidator extends Validator<PolicyRequest> {
+public class PolicyValidator extends Validator<RentalRequest> {
 
     private final static int MIN_DRIVER_AGE = 18;
     private final static int MIN_LICENSE_YEARS = 2;
 
     @Override
-    public void validatePayload(PolicyRequest request) throws FaultInfo {
+    public void validatePayload(RentalRequest request) throws FaultInfo {
         var end = request.getEndDate().toGregorianCalendar().toZonedDateTime().toLocalDate();
         var start = request.getStartDate().toGregorianCalendar().toZonedDateTime().toLocalDate();
         LocalDate licenseExpires = request.getDriver().getLicenseExpireDate().toGregorianCalendar().toZonedDateTime().toLocalDate();
@@ -38,7 +38,7 @@ public class PolicyValidator extends Validator<PolicyRequest> {
     }
 
     @Override
-    protected void validateNullFields(PolicyRequest request) throws FaultInfo {
+    protected void validateNullFields(RentalRequest request) throws FaultInfo {
         if (request == null
                 || request.getDriver() == null
                 || request.getCarType() == null

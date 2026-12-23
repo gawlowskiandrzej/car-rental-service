@@ -9,7 +9,9 @@ import org.springframework.context.annotation.Configuration;
 public class RabbitConfig {
 
     public static final String ISSUE_QUEUE = "insurance.requests";
-    public static final String CANCEL_QUEUE = "insurance.cancel";
+    public static final String RESULT_QUEUE = "insurance.result";
+    public static final String FAIL_QUEUE = "insurance.fail";
+    public static final String SERVICE_NAME = "insurance";
 
     @Bean
     public Queue issueQueue() {
@@ -17,8 +19,13 @@ public class RabbitConfig {
     }
 
     @Bean
+    public Queue resultQueue() {
+        return new Queue(RESULT_QUEUE, true);
+    }
+
+    @Bean
     public Queue cancelQueue() {
-        return new Queue(CANCEL_QUEUE, true);
+        return new Queue(FAIL_QUEUE, true);
     }
 
     @Bean

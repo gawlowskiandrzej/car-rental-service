@@ -12,19 +12,20 @@ import javax.xml.datatype.XMLGregorianCalendar;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PolicyResponse {
+    String externalReference;
     String policyNumber;
+    PolicyStatus policyStatus;
+    InsurancePremium insurancePremium;
+    XMLGregorianCalendar issuedAt;
 
     @Override
     public String toString() {
         return "PolicyResponse{" +
-                "policyNumber='" + policyNumber + '\'' +
+                "externalReference='" + externalReference + '\'' +
+                ", policyNumber='" + policyNumber + '\'' +
                 ", policyStatus=" + policyStatus +
                 ", insurancePremium=" + insurancePremium +
                 ", issuedAt=" + issuedAt +
                 '}';
     }
-
-    PolicyStatus policyStatus;
-    InsurancePremium insurancePremium;
-    XMLGregorianCalendar issuedAt;
 }

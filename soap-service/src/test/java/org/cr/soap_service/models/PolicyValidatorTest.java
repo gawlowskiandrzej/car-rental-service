@@ -15,7 +15,7 @@ import static org.mockito.Mockito.when;
 
 class PolicyValidatorTest {
     private PolicyValidator validator;
-    private PolicyRequest request;
+    private RentalRequest request;
     private Driver driver;
 
     private final LocalDate startDateOfRent = LocalDate.of(2026, 6,1);
@@ -23,7 +23,7 @@ class PolicyValidatorTest {
     @BeforeEach
     void setUp() {
         validator = new PolicyValidator();
-        request = mock(PolicyRequest.class);
+        request = mock(RentalRequest.class);
         driver = mock(Driver.class);
 
         XMLGregorianCalendar start = xmlDate("2026-06-01");

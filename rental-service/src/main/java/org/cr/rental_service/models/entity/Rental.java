@@ -33,4 +33,6 @@ public class Rental {
     private RentalStatus rentalStatus;
     @Column(name = "INSURANCE_POLICY_NUMBER")
     private String insurancePolicyNumber;
+    @Column(name = "EXTERNAL_REQUEST_NUMBER")
+    private String externalRequestNumber;
 }

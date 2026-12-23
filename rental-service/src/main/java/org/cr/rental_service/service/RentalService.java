@@ -12,9 +12,10 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class RentalService {
-
     private final RentalRepository repository;
+    private final CarService carService;
     private final RentalMapper mapper;
+
 
     public List<RentalResponse> getRentals() {
         return repository.findAll()
@@ -29,6 +30,11 @@ public class RentalService {
     }
     public void saveRental(RentalRequest request){
         //repository.save(mapper.)
-        throw new RuntimeException();
+    }
+    public void reserveCar(Long carId) throws RuntimeException{
+        carService.reserveCar(carId);
+    }
+    public void unReserveCar(Long carId){
+        carService.unReserveCar(carId);
     }
 }

@@ -25,7 +25,7 @@ public class InsuranceSoapClient {
 
     }
 
-    public PolicyResponse issuePolicy(PolicyRequest request) throws DatatypeConfigurationException, FaultInfo{
+    public PolicyResponse issuePolicy(RentalRequest request) throws DatatypeConfigurationException, FaultInfo{
         return insuranceService.issuePolicy(request);
     }
 

@@ -28,6 +28,8 @@ public class Car {
     private String imageUrl;
     @Column(name = "PRICE")
     private BigDecimal price;
+    @Column(name = "IS_CAR_RESERVED")
+    private Boolean isCarReserved;
     @Column(name = "CAR_TYPE")
     private CarType carType;
 }
