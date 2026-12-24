@@ -1,5 +1,6 @@
 package org.cr.rental_service.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.cr.rental_service.models.CarMapper;
 import org.cr.rental_service.models.dto.CarResponse;
@@ -11,6 +12,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -38,19 +40,31 @@ public class CarService {
         return repository.findByPhrase(phrase, pageable)
                 .map(carMapper::toResponse);
     }
-    public void reserveCar(Long carId){
-        final Car car = repository.getReferenceById(carId);
-        if (!car.getIsCarReserved()) {
-            car.setIsCarReserved(true);
-        }
-        throw new IllegalQueryOperationException("Car is already reserved");
-    }
+    @Transactional
+    public void reserveCar(Long carId) {
+        final Car car = repository.findById(carId)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Car not found: " + carId
+                ));
 
-    public boolean unReserveCar(Long carId) {
-        final Car car = repository.getReferenceById(carId);
-        if (car.getIsCarReserved()) {
-            car.setIsCarReserved(false);
+        if (Boolean.TRUE.equals(car.getIsCarReserved())) {
+            throw new IllegalQueryOperationException("Car is already reserved");
         }
-        throw new IllegalQueryOperationException("Car isn't reserved");
+
+        car.setIsCarReserved(true);
+    }
+    
+    @Transactional
+    public void unReserveCar(Long carId) {
+        final Car car = repository.findById(carId)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Car not found: " + carId
+                ));
+
+        if (Boolean.FALSE.equals(car.getIsCarReserved())) {
+            throw new IllegalQueryOperationException("Car isn't reserved");
+        }
+
+        car.setIsCarReserved(false);
     }
 }

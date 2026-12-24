@@ -2,7 +2,6 @@ package org.cr.rental_service.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.cr.rental_service.models.PolicyStatus;
 import org.cr.rental_service.models.RentalStatus;
 import org.cr.rental_service.models.dto.ExceptionResponse;
 import org.cr.rental_service.models.RabbitConfig;

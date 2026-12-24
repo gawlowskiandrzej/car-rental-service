@@ -17,7 +17,15 @@ import java.math.BigDecimal;
 @Builder
 public class Car {
     @Id
-    @GeneratedValue
+    @GeneratedValue(
+            strategy = GenerationType.SEQUENCE,
+            generator = "car_id_generator"
+    )
+    @SequenceGenerator(
+            name = "car_id_generator",
+            sequenceName = "car_id_seq",
+            allocationSize = 1
+    )
     @Column(name = "CAR_ID")
     private long id;
     @Column(name = "BRAND")

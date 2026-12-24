@@ -6,7 +6,7 @@ server:
 
 spring:
     application:
-        name: insurance-service
+        name: ${INSURANCE_SERVICE_NAME:insurance-service}
     rabbitmq:
         host: ${RABBITMQ_HOST:localhost}
         port: ${RABBITMQ_PORT:5672}

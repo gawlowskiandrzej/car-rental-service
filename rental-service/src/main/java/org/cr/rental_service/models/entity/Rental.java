@@ -10,14 +10,13 @@ import java.time.OffsetDateTime;
 @Entity
 @Table(name = "RENTALS")
 @AllArgsConstructor
-@RequiredArgsConstructor
+@NoArgsConstructor
 @Data
 @Builder
-@NoArgsConstructor
 public class Rental {
     @Id
     @GeneratedValue
-    @Column(name = "CAR_ID")
+    @Column(name = "RENTAL_ID")
     private long id;
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinColumn(name = "CAR_ID")

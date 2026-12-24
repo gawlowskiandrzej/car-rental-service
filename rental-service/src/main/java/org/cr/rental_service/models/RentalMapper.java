@@ -26,14 +26,14 @@ public class RentalMapper {
 //                .totalPrice(new BigDecimal(0))
 //                .rentalStatus(rentalRequest).insurancePolicyNumber().build()
 //    }
-    public RentalResponse toResponse(Rental rental){
-        return new RentalResponse(
-                rental.getCar(),
-                rental.getStartDate(),
-                rental.getEndDate(),
-                rental.getTotalPrice(),
-                rental.getRentalStatus(),
-                rental.getInsurancePolicyNumber()
-        );
-    }
+//    public RentalResponse toResponse(Rental rental){
+//        return new RentalResponse(
+//                rental.getCar(),
+//                rental.getStartDate(),
+//                rental.getEndDate(),
+//                rental.getTotalPrice(),
+//                rental.getRentalStatus(),
+//                rental.getInsurancePolicyNumber()
+//        );
+//    }
 }

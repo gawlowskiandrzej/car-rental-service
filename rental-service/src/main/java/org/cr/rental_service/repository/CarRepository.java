@@ -16,7 +16,6 @@ public interface CarRepository extends JpaRepository<Car, Long> {
                 WHERE
                     LOWER(c.brand) LIKE LOWER(CONCAT('%', :phrase, '%'))
                     OR LOWER(c.model) LIKE LOWER(CONCAT('%', :phrase, '%'))
-                    OR LOWER(c.price) LIKE LOWER(CONCAT('%', :phrase, '%'))
         """)
     Page<Car> findByPhrase(@Param("phrase") String phrase, Pageable pageable);
 }

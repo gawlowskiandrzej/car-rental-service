@@ -14,20 +14,19 @@ import java.util.List;
 public class RentalService {
     private final RentalRepository repository;
     private final CarService carService;
-    private final RentalMapper mapper;
 
 
-    public List<RentalResponse> getRentals() {
-        return repository.findAll()
-                .stream()
-                .map(mapper::toResponse)
-                .toList();
-    }
-    public RentalResponse getRentalById(long id) {
-        return repository.findById(id)
-                .map(mapper::toResponse)
-                .orElseThrow(IllegalArgumentException::new);
-    }
+//    public List<RentalResponse> getRentals() {
+//        return repository.findAll()
+//                .stream()
+//                .map(mapper::toResponse)
+//                .toList();
+//    }
+//    public RentalResponse getRentalById(long id) {
+//        return repository.findById(id)
+//                .map(mapper::toResponse)
+//                .orElseThrow(IllegalArgumentException::new);
+//    }
     public void saveRental(RentalRequest request){
         //repository.save(mapper.)
     }
