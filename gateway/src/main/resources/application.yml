@@ -9,6 +9,6 @@ spring:
   datasource:
     password: ${RENTAL_DB_PASSWORD:qwerty}
     username: postgres
-    url: jdbc:postgresql://localhost:5432/postgres
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:5432/postgres
 server:
   port: ${GATEWAY_SERVICE_PORT:8080}

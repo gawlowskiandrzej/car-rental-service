@@ -13,5 +13,6 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
-EXPOSE 8081
+ARG SOAP_SERVICE_PORT
+EXPOSE ${SOAP_SERVICE_PORT}
 ENTRYPOINT ["java", "-jar", "app.jar"]

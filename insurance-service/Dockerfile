@@ -12,5 +12,6 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
-EXPOSE 8082
+ARG INSURANCE_SERVICE_PORT=8082
+EXPOSE ${INSURANCE_SERVICE_PORT}
 ENTRYPOINT ["java", "-jar", "app.jar"]
