@@ -6,5 +6,9 @@ spring:
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USERNAME:rental}
     password: ${RABBITMQ_PASSWORD:qwerty}
+  datasource:
+    password: ${RENTAL_DB_PASSWORD:qwerty}
+    username: postgres
+    url: jdbc:postgresql://localhost:5432/postgres
 server:
   port: ${GATEWAY_SERVICE_PORT:8080}

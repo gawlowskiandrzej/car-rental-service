@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -41,7 +42,7 @@ public class CarService {
                 .map(carMapper::toResponse);
     }
     @Transactional
-    public void reserveCar(Long carId) {
+    public Car reserveCar(Long carId, UUID uuid) {
         final Car car = repository.findById(carId)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Car not found: " + carId
@@ -50,21 +51,23 @@ public class CarService {
         if (Boolean.TRUE.equals(car.getIsCarReserved())) {
             throw new IllegalQueryOperationException("Car is already reserved");
         }
-
+        car.setReservedBy(uuid);
         car.setIsCarReserved(true);
+        repository.save(car);
+        return car;
     }
     
     @Transactional
-    public void unReserveCar(Long carId) {
-        final Car car = repository.findById(carId)
+    public void unReserveCar(UUID uuid) {
+        final Car car = repository.findByReservedBy(uuid)
                 .orElseThrow(() -> new EntityNotFoundException(
-                        "Car not found: " + carId
+                        "Car not found with uuid: " + uuid
                 ));
 
         if (Boolean.FALSE.equals(car.getIsCarReserved())) {
             throw new IllegalQueryOperationException("Car isn't reserved");
         }
-
+        car.setReservedBy(null);
         car.setIsCarReserved(false);
     }
 }

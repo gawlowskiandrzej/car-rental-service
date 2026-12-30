@@ -2,82 +2,47 @@ package org.cr.gateway.controller;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.cr.gateway.model.CarType;
-import org.cr.gateway.model.RabbitConfig;
-import org.cr.gateway.model.RentalMapper;
-import org.cr.gateway.model.RentalStatus;
+import org.cr.gateway.model.dto.CarResponse;
+import org.cr.gateway.model.dto.RentalAggregateResponse;
 import org.cr.gateway.model.dto.RentalInput;
-import org.cr.gateway.model.dto.RentalRequest;
-import org.cr.gateway.model.dto.RentalResponse;
-import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.cr.gateway.model.dto.RentalStatusResponse;
+import org.cr.gateway.service.CarRentalService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 
 
 @RestController
 @RequiredArgsConstructor
 @Slf4j
 public class CarRentalController {
+    private final CarRentalService service;
 
-    private final RabbitTemplate rabbitTemplate;
-    private final RentalMapper mapper;
-    private final Map<UUID, RentalStatus> status = new ConcurrentHashMap<>();
-    private final Map<UUID, ArrayList<RentalStatus>> done = new ConcurrentHashMap<>();
-
-    @PostMapping("/car/rental/{id}")
+    @PostMapping("/car/rental/{carId}")
     public UUID rent(
-            @PathVariable Long id,
+            @PathVariable Long carId,
             @RequestBody RentalInput request
     ) {
-        UUID uuid = UUID.randomUUID();
-        status.put(uuid, RentalStatus.PENDING);
-        final RentalRequest rentalRequest = mapper.toRequest(
-                request,
-                uuid,
-                id,
-                CarType.ECONOMY
-        );
-        rabbitTemplate.convertAndSend(RabbitConfig.ISSUE_QUEUE, rentalRequest);
-        return uuid;
+        return service.sendRequest(request, carId);
     }
 
-    @GetMapping("/car/rental/{id}")
-    public RentalStatus checkStatus(
-            @PathVariable UUID id
+    @GetMapping("/car/rental/status/{uuid}")
+    public RentalStatusResponse checkStatus(
+            @PathVariable UUID uuid
     ) {
-        return status.getOrDefault(id, RentalStatus.UNKNOWN);
+        return service.getRentalStatus(uuid);
     }
 
-    @RabbitListener(queues = RabbitConfig.RESULT_QUEUE)
-    public synchronized void onReceive(RentalResponse response) {
-        try {
-            final UUID key = UUID.fromString(response.externalReference());
-            if (response.status() == RentalStatus.CANCELLED) {
-                status.put(
-                        key,
-                        RentalStatus.CANCELLED
-                );
-                return;
-            } else if (response.status() == RentalStatus.CONFIRMED) {
-                done.computeIfAbsent(key, e -> new ArrayList<>())
-                        .add(response.status());
-                return;
-            }
-
-            final boolean allDone = done.getOrDefault(key, new ArrayList<>())
-                    .stream()
-                    .filter(e -> e.equals(RentalStatus.CONFIRMED))
-                    .count() == 2;
-            if (allDone) {
-                status.put(key, RentalStatus.DONE);
-            }
-
-        }catch (Exception e){
-            log.info("Unexpected exception {}", e.getMessage());
-        }
-
+    @GetMapping("/car/rental/result/{uuid}")
+    public RentalAggregateResponse getResult(
+            @PathVariable UUID uuid
+    ) {
+        return service.getResult(uuid);
     }
+
+    @GetMapping("/car")
+    public List<CarResponse> getCars(){
+        return service.getCars();
+    }
+
 }

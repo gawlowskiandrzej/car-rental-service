@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import org.cr.rental_service.models.CarType;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 @Entity
 @Table(name = "Cars")
@@ -17,19 +18,13 @@ import java.math.BigDecimal;
 @Builder
 public class Car {
     @Id
-    @GeneratedValue(
-            strategy = GenerationType.SEQUENCE,
-            generator = "car_id_generator"
-    )
-    @SequenceGenerator(
-            name = "car_id_generator",
-            sequenceName = "car_id_seq",
-            allocationSize = 1
-    )
+    @GeneratedValue
     @Column(name = "CAR_ID")
-    private long id;
+    private Long id;
     @Column(name = "BRAND")
     private String brand;
+    @Column(name = "RESERVED_BY")
+    private UUID reservedBy;
     @Column(name = "MODEL")
     private String model;
     @Column(name = "IMAGE_URL")

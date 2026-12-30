@@ -14,9 +14,12 @@ spring:
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USERNAME:rental}
     password: ${RABBITMQ_PASSWORD:qwerty}
-  sql:
-    init:
-      mode: never
+    listener:
+      simple:
+        default-requeue-rejected: false
+#  sql:
+#    init:
+#      mode: never
 server:
-  port: ${RENTAL_SERVICE_PORT:8083}
+  port: ${RENTAL_SERVICE_PORT:8081}
 

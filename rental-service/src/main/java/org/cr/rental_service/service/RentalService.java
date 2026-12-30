@@ -1,18 +1,16 @@
 package org.cr.rental_service.service;
 
 import lombok.RequiredArgsConstructor;
-import org.cr.rental_service.models.RentalMapper;
 import org.cr.rental_service.models.dto.RentalRequest;
-import org.cr.rental_service.models.dto.RentalResponse;
-import org.cr.rental_service.repository.RentalRepository;
+import org.cr.rental_service.models.entity.Car;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.util.UUID;
+
 
 @Service
 @RequiredArgsConstructor
 public class RentalService {
-    private final RentalRepository repository;
     private final CarService carService;
 
 
@@ -30,10 +28,10 @@ public class RentalService {
     public void saveRental(RentalRequest request){
         //repository.save(mapper.)
     }
-    public void reserveCar(Long carId) throws RuntimeException{
-        carService.reserveCar(carId);
+    public Car reserveCar(Long carId, UUID uuid) throws RuntimeException{
+        return carService.reserveCar(carId, uuid);
     }
-    public void unReserveCar(Long carId){
-        carService.unReserveCar(carId);
+    public void unReserveCar(UUID uuid){
+        carService.unReserveCar(uuid);
     }
 }

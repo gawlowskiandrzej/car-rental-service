@@ -1,11 +1,15 @@
 package org.cr.rental_service.models.dto;
 
-import org.cr.rental_service.models.RentalStatus;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-public record RentalResponse(
-        String externalReference,
-        String serviceName,
-        RentalStatus status
-) {
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class RentalResponse {
+    private String externalReference;
+    private String serviceName;
+    private InsuranceStatus status;
 
 }

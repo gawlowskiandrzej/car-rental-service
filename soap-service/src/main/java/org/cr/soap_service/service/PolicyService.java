@@ -1,5 +1,6 @@
 package org.cr.soap_service.service;
 
+import lombok.RequiredArgsConstructor;
 import org.cr.soap_service.interfaces.PremiumCalculation;
 import org.cr.soap_service.types.CancelPolicyRequest;
 import org.cr.soap_service.types.CancelPolicyResponse;
@@ -19,16 +20,12 @@ import java.util.TimeZone;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Service
+@RequiredArgsConstructor
 public class PolicyService {
 
     private final PremiumCalculation premiumCalculation;
     private final PolicyValidator policyValidator;
     private final AtomicLong sequence = new AtomicLong();
-
-    public PolicyService(PremiumCalculation premiumCalculation, PolicyValidator policyValidator) {
-        this.premiumCalculation = premiumCalculation;
-        this.policyValidator = policyValidator;
-    }
 
     public PolicyResponse issue(RentalRequest request) throws FaultInfo, DatatypeConfigurationException {
         policyValidator.validatePayload(request);
@@ -38,7 +35,7 @@ public class PolicyService {
         GregorianCalendar utc = new GregorianCalendar(TimeZone.getTimeZone("UTC"));
         XMLGregorianCalendar issuedAt = DatatypeFactory.newInstance().newXMLGregorianCalendar(utc);
 
-        return new PolicyResponse(policyNumber, PolicyStatus.ISSUED, premium, issuedAt);
+        return new PolicyResponse(request.getExternalReference(),policyNumber, PolicyStatus.ISSUED , premium, InsuranceStatus.CONFIRMED ,issuedAt);
     }
 
     public CancelPolicyResponse cancel(CancelPolicyRequest request) throws FaultInfo {

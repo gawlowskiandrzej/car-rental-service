@@ -65,8 +65,7 @@ class PolicyServiceTest {
     @Test
     void cancel() throws FaultInfo {
         String externalReference = "rental-123";
-        CancelPolicyRequest cancelPolicyRequest = new CancelPolicyRequest();
-        cancelPolicyRequest.setExternalReference(externalReference);
+        CancelPolicyRequest cancelPolicyRequest = new CancelPolicyRequest(externalReference);
 
         CancelPolicyResponse cancelPolicyResponse = service.cancel(cancelPolicyRequest);
         assertThat(cancelPolicyResponse.getExternalReference()).isEqualTo(externalReference);
