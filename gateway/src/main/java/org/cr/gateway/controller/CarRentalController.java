@@ -2,12 +2,10 @@ package org.cr.gateway.controller;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.cr.gateway.model.dto.CarResponse;
-import org.cr.gateway.model.dto.RentalAggregateResponse;
-import org.cr.gateway.model.dto.RentalInput;
-import org.cr.gateway.model.dto.RentalStatusResponse;
+import org.cr.gateway.model.dto.*;
 import org.cr.gateway.service.CarRentalService;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.*;
 
@@ -41,7 +39,7 @@ public class CarRentalController {
     }
 
     @GetMapping("/car")
-    public List<CarResponse> getCars(){
+    public List<CarApiResponse> getCars(){
         return service.getCars();
     }
 

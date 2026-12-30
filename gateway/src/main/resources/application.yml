@@ -12,3 +12,7 @@ spring:
     url: jdbc:postgresql://${POSTGRES_HOST:localhost}:5432/postgres
 server:
   port: ${GATEWAY_SERVICE_PORT:8080}
+
+rental:
+  service:
+    url: http://${RENTAL_SERVICE_NAME:localhost}:${RENTAL_SERVICE_PORT:8081}

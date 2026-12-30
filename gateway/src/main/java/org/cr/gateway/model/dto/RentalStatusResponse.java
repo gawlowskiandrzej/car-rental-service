@@ -7,7 +7,6 @@ import java.util.UUID;
 
 public record RentalStatusResponse(
         UUID uuid,
-        RentalStatus status,
-        List<RentalResponse> responses
+        RentalStatus status
 ) {
 }

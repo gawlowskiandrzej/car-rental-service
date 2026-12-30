@@ -8,6 +8,7 @@ import org.cr.gateway.model.RentalStatus;
 import org.cr.gateway.model.dto.*;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -17,6 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class CarRentalService {
     private final RabbitTemplate rabbitTemplate;
     private final RentalMapper mapper;
+    private final WebClient webClient;
     private final Map<UUID, ArrayList<RentalResponse>> statuses = new ConcurrentHashMap<>();
 
     public UUID sendRequest(RentalInput input, Long carId){
@@ -38,8 +40,7 @@ public class CarRentalService {
         if (rentalStatuses == null || rentalStatuses.size() < 2) {
             return new RentalStatusResponse(
                     uuid,
-                    RentalStatus.PENDING,
-                    rentalStatuses
+                    RentalStatus.PENDING
             );
         }
 
@@ -50,8 +51,7 @@ public class CarRentalService {
         if (cancelled.isPresent()) {
             return new RentalStatusResponse(
                     uuid,
-                    RentalStatus.CANCELLED,
-                    rentalStatuses
+                    RentalStatus.CANCELLED
             );
         }
 
@@ -61,15 +61,13 @@ public class CarRentalService {
         if (allConfirmed) {
             return new RentalStatusResponse(
                     uuid,
-                    RentalStatus.CONFIRMED,
-                    rentalStatuses
+                    RentalStatus.CONFIRMED
             );
         }
 
         return new RentalStatusResponse(
                 uuid,
-                RentalStatus.PENDING,
-                rentalStatuses
+                RentalStatus.PENDING
         );
     }
     public RentalAggregateResponse getResult(UUID uuid){
@@ -107,8 +105,12 @@ public class CarRentalService {
                 .add(response);
     }
 
-    public List<CarResponse> getCars() {
-        // TODO: Get cars from car service by RestTemplate - WebClient
-        return null;
+    public List<CarApiResponse> getCars() {
+        return webClient.get()
+                .uri("/api/cars")
+                .retrieve()
+                .bodyToFlux(CarApiResponse.class)
+                .collectList()
+                .block();
     }
 }

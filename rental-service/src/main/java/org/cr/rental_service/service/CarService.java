@@ -3,6 +3,7 @@ package org.cr.rental_service.service;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.cr.rental_service.models.CarMapper;
+import org.cr.rental_service.models.dto.CarApiResponse;
 import org.cr.rental_service.models.dto.CarResponse;
 import org.cr.rental_service.models.entity.Car;
 import org.cr.rental_service.repository.CarRepository;
@@ -23,11 +24,11 @@ public class CarService {
     private final CarRepository repository;
     private final CarMapper carMapper;
 
-    public List<CarResponse> getCars() {
+    public List<CarApiResponse> getCars() {
         return repository
                 .findAll()
                 .stream()
-                .map(carMapper::toResponse)
+                .map(carMapper::toApiResponse)
                 .toList();
     }
     public Page<CarResponse> getCars(String phrase, Pageable page, Sort.Direction sortType)

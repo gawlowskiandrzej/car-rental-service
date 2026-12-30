@@ -1,5 +1,6 @@
 package org.cr.rental_service.models;
 
+import org.cr.rental_service.models.dto.CarApiResponse;
 import org.cr.rental_service.models.dto.CarResponse;
 import org.cr.rental_service.models.dto.InsuranceStatus;
 import org.cr.rental_service.models.dto.RentalRequest;
@@ -28,4 +29,14 @@ public class CarMapper {
                 price
         );
     }
+    public CarApiResponse toApiResponse(Car car){
+        return new CarApiResponse(
+                car.getId(),
+                car.getBrand(),
+                car.getImageUrl(),
+                car.getModel(),
+                car.getPrice()
+        );
+    }
+
 }
