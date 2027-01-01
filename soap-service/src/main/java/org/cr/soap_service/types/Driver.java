@@ -1,6 +1,8 @@
 package org.cr.soap_service.types;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.xml.datatype.XMLGregorianCalendar;
@@ -9,9 +11,11 @@ import java.time.Period;
 
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Driver {
      String licenseNumber;
-     XMLGregorianCalendar licenceIssueDate;
+     XMLGregorianCalendar licenseIssueDate;
      XMLGregorianCalendar licenseExpireDate;
      XMLGregorianCalendar birthDate;
 
@@ -22,7 +26,7 @@ public class Driver {
      }
     public int licenseYears() {
         return Period.between(
-                licenceIssueDate.toGregorianCalendar().toZonedDateTime().toLocalDate(),
+                licenseIssueDate.toGregorianCalendar().toZonedDateTime().toLocalDate(),
                 licenseExpireDate.toGregorianCalendar().toZonedDateTime().toLocalDate())
                 .getYears();
     }

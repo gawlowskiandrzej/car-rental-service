@@ -1,7 +1,7 @@
 package org.cr.soap_service.models;
 
 import org.cr.soap_service.interfaces.PremiumCalculation;
-import org.cr.soap_service.types.PolicyRequest;
+import org.cr.soap_service.types.RentalRequest;
 import org.cr.soap_service.types.CarType;
 import org.springframework.stereotype.Component;
 
@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 public class StandardPremiumCalculator implements PremiumCalculation {
 
     @Override
-    public BigDecimal calculate(PolicyRequest request) {
+    public BigDecimal calculate(RentalRequest request) {
         return getFinalPrice(
                 getCarPriceRate(request.getCarType()),
                 request.duration(),
