@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: ${RENTAL_SERVICE_NAME:rental-service}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+  datasource:
+    password: ${RENTAL_DB_PASSWORD:qwerty}
+    username: postgres
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:5432/postgres
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:rental}
+    password: ${RABBITMQ_PASSWORD:qwerty}
+    listener:
+      simple:
+        default-requeue-rejected: false
+#  sql:
+#    init:
+#      mode: never
+server:
+  port: ${RENTAL_SERVICE_PORT:8081}
+

@@ -15,7 +15,7 @@ import static org.mockito.Mockito.when;
 
 class PolicyValidatorTest {
     private PolicyValidator validator;
-    private PolicyRequest request;
+    private RentalRequest request;
     private Driver driver;
 
     private final LocalDate startDateOfRent = LocalDate.of(2026, 6,1);
@@ -23,7 +23,7 @@ class PolicyValidatorTest {
     @BeforeEach
     void setUp() {
         validator = new PolicyValidator();
-        request = mock(PolicyRequest.class);
+        request = mock(RentalRequest.class);
         driver = mock(Driver.class);
 
         XMLGregorianCalendar start = xmlDate("2026-06-01");
@@ -34,7 +34,7 @@ class PolicyValidatorTest {
         when(request.getStartDate()).thenReturn(start);
         when(request.getEndDate()).thenReturn(xmlDate("2026-06-02"));
 
-        when(driver.getLicenceIssueDate()).thenReturn(xmlDate("2020-01-01"));
+        when(driver.getLicenseIssueDate()).thenReturn(xmlDate("2020-01-01"));
         when(driver.getLicenseExpireDate()).thenReturn(xmlDate("2030-01-01"));
         when(driver.getBirthDate()).thenReturn(xmlDate("1990-01-01"));
 
@@ -89,7 +89,7 @@ class PolicyValidatorTest {
         when(request.getEndDate()).thenReturn(null);
         assertFaultCode(FaultCode.NULL_FIELD);
 
-        when(driver.getLicenceIssueDate()).thenReturn(null);
+        when(driver.getLicenseIssueDate()).thenReturn(null);
         assertFaultCode(FaultCode.NULL_FIELD);
 
         when(driver.getLicenseExpireDate()).thenReturn(null);

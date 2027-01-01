@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: ${SOAP_SERVICE_NAME:soap-service}
+server:
+  port: ${SOAP_SERVICE_PORT:8083}

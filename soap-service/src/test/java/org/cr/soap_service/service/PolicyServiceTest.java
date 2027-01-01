@@ -30,11 +30,11 @@ class PolicyServiceTest {
 
     @Test
     void issue_validRequest_returnsIssuedPolicyWithCalculatedPremium() throws DatatypeConfigurationException, FaultInfo {
-        PolicyRequest policyRequest = new PolicyRequest();
+        RentalRequest rentalRequest = new RentalRequest();
         BigDecimal expectedPremium = new BigDecimal("1500.0");
-        when(premiumCalculation.calculate(policyRequest)).thenReturn(expectedPremium);
+        when(premiumCalculation.calculate(rentalRequest)).thenReturn(expectedPremium);
 
-        PolicyResponse response = service.issue(policyRequest);
+        PolicyResponse response = service.issue(rentalRequest);
 
         assertThat(response.getPolicyStatus()).isEqualTo(PolicyStatus.ISSUED);
         assertThat(response.getPolicyNumber()).matches(POLICY_NUMBER_PATTERN);
@@ -43,11 +43,11 @@ class PolicyServiceTest {
 
     @Test
     void issue_notvalidRequest_throwExpection() throws FaultInfo {
-        PolicyRequest policyRequest = new PolicyRequest();
+        RentalRequest rentalRequest = new RentalRequest();
         FaultInfo fault = mock(FaultInfo.class);
-        doThrow(fault).when(validator).validatePayload(policyRequest);
+        doThrow(fault).when(validator).validatePayload(rentalRequest);
 
-        assertThatThrownBy(() -> service.issue(policyRequest)).isSameAs(fault);
+        assertThatThrownBy(() -> service.issue(rentalRequest)).isSameAs(fault);
         verify(premiumCalculation, never()).calculate(any());
     }
 
@@ -55,8 +55,8 @@ class PolicyServiceTest {
     void issue_calledTwice_generatesDifferentSequentialPolicyNumbers() throws DatatypeConfigurationException, FaultInfo {
         when(premiumCalculation.calculate(any())).thenReturn(BigDecimal.TEN);
 
-        String first = service.issue(new PolicyRequest()).getPolicyNumber();
-        String second = service.issue(new PolicyRequest()).getPolicyNumber();
+        String first = service.issue(new RentalRequest()).getPolicyNumber();
+        String second = service.issue(new RentalRequest()).getPolicyNumber();
 
         assertThat(first).matches(POLICY_NUMBER_PATTERN);
         assertThat(second).matches(POLICY_NUMBER_PATTERN).isNotEqualTo(first);
@@ -65,8 +65,7 @@ class PolicyServiceTest {
     @Test
     void cancel() throws FaultInfo {
         String externalReference = "rental-123";
-        CancelPolicyRequest cancelPolicyRequest = new CancelPolicyRequest();
-        cancelPolicyRequest.setExternalReference(externalReference);
+        CancelPolicyRequest cancelPolicyRequest = new CancelPolicyRequest(externalReference);
 
         CancelPolicyResponse cancelPolicyResponse = service.cancel(cancelPolicyRequest);
         assertThat(cancelPolicyResponse.getExternalReference()).isEqualTo(externalReference);
