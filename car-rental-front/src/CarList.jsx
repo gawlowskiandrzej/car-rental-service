@@ -33,7 +33,7 @@ export default function CarList() {
                   <strong>{car.brand}</strong>
                   <div className="muted">{car.model}</div>
                 </td>
-                <td className="price">{Number(car.price).toFixed(2)}</td>
+                <td className="price">{Number(car.price).toFixed(2)} USD</td>
               </tr>
             );
           })}

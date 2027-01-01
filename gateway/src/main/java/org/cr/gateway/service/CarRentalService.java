@@ -12,6 +12,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -34,7 +35,6 @@ public class CarRentalService {
     }
 
     public RentalStatusResponse getRentalStatus(UUID uuid) {
-        // TODO: sprawdzić jak trzeba obsługiwać te wyjątki wyskakujące z rabbit listenera defaultowo
         ArrayList<RentalResponse> rentalStatuses = statuses.get(uuid);
 
         if (rentalStatuses == null || rentalStatuses.size() < 2) {
@@ -44,14 +44,21 @@ public class CarRentalService {
             );
         }
 
-        Optional<RentalResponse> cancelled = rentalStatuses.stream()
+        List<RentalResponse> cancelled = rentalStatuses.stream()
                 .filter(r -> r.getStatus() == InsuranceStatus.CANCELLED)
-                .findFirst();
+                .toList();
 
-        if (cancelled.isPresent()) {
+        if (!cancelled.isEmpty()) {
+            String message = cancelled.stream()
+                    .filter(RentalFailResponse.class::isInstance)
+                    .map(RentalFailResponse.class::cast)
+                    .map(RentalFailResponse::getMessage)
+                    .collect(Collectors.joining(", "));
+
             return new RentalStatusResponse(
                     uuid,
-                    RentalStatus.CANCELLED
+                    RentalStatus.CANCELLED,
+                    message.isBlank() ? null : message
             );
         }
 

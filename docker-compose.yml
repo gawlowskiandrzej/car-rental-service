@@ -40,6 +40,8 @@ services:
       RABBITMQ_USERNAME: ${RABBITMQ_USER}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
       POSTGRES_HOST: ${POSTGRES_HOST}
+      RENTAL_SERVICE_NAME: ${RENTAL_SERVICE_NAME}
+      RENTAL_SERVICE_PORT: ${RENTAL_SERVICE_PORT}
     ports:
       - "8080:8080"
 
@@ -55,3 +57,9 @@ services:
       RENTAL_SERVICE_PORT: ${RENTAL_SERVICE_PORT}
     ports:
       - "8081:8081"
+  frontend:
+    build: ./car-rental-front
+    container_name: frontend
+    ports:
+      - "3000:80"
+    restart: unless-stopped

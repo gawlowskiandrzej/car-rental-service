@@ -7,6 +7,10 @@ import java.util.UUID;
 
 public record RentalStatusResponse(
         UUID uuid,
-        RentalStatus status
+        RentalStatus status,
+        String message
 ) {
+    public RentalStatusResponse(UUID uuid, RentalStatus status) {
+        this(uuid, status, "");
+    }
 }

@@ -7,29 +7,28 @@ export default function Status() {
   const [status, setStatus] = useState('PENDING');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
 
-  // Odpytywanie co sekundę, aż do CONFIRMED lub CANCELLED
   useEffect(() => {
     let timer;
     let active = true;
 
     async function poll() {
       try {
-        const { status } = await getStatus(uuid);
+        const { status, message } = await getStatus(uuid);
         if (status === 'CONFIRMED') {
           const data = await getResult(uuid);
           if (active) { setResult(data); setStatus(status); }
           return;
         }
         if (status === 'CANCELLED') {
-          if (active) setStatus(status);
+          if (active) { setMessage(message); setStatus(status); }
           return;
         }
         if (active) setError('');
       } catch (e) {
         if (active) setError(e.message);
       }
-      // następne zapytanie dopiero po zakończeniu poprzedniego
       if (active) timer = setTimeout(poll, 1000);
     }
 
@@ -42,6 +41,7 @@ export default function Status() {
       <div className="center">
         <div className="fail-icon">✕</div>
         <h1>Operacja nie powiodła się</h1>
+        {message && <p className="error">{message}</p>}
         <Link to="/">Wróć do listy</Link>
       </div>
     );
@@ -57,7 +57,6 @@ export default function Status() {
     );
   }
 
-  // Szukamy części po serviceName, więc nazwy pól w agregacie nie mają znaczenia
   const parts = Object.values(result).flat();
   const car = parts.find((p) => p?.serviceName === 'rental');
   const policy = parts.find((p) => p?.serviceName === 'insurance');
@@ -71,7 +70,7 @@ export default function Status() {
           <h2>Auto</h2>
           <img src={car.imageUrl} alt={`${car.brand} ${car.model}`} />
           <p><strong>{car.brand}</strong> <span className="muted">{car.model}</span></p>
-          <p>Cena wynajmu: <strong>{Number(car.price).toFixed(2)}</strong></p>
+          <p>Cena wynajmu: <strong>{Number(car.price).toFixed(2)} USD</strong></p>
           <p className="muted">Numer referencyjny: {car.externalReference}</p>
         </section>
       )}
@@ -79,11 +78,13 @@ export default function Status() {
         <section>
           <h2>Ubezpieczenie</h2>
           <p>Cena polisy: <strong>
-            {premium ? `${Number(premium.amount).toFixed(2)} ${premium.currency}` : 'brak'}
+            {premium ? `${Number(premium.premium).toFixed(2)} ${premium.currency}` : 'brak'}
           </strong></p>
           <p>Numer polisy: {policy.policyNumber}</p>
-          <p>Status polisy: {policy.policyStatus}</p>
-          <p>Wystawiona: {String(policy.issuedAt ?? '').slice(0, 10)}</p>
+          <p>Wystawiona: {policy.issuedAt
+              ? new Date(policy.issuedAt).toLocaleString('pl-PL')
+              : ''}
+          </p>
           <p className="muted">Numer referencyjny: {policy.externalReference}</p>
         </section>
       )}
